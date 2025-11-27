@@ -14,28 +14,35 @@
     <html class="scroll-smooth">
 
     </html>
+   <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
   </head>
   <body>
     <header class="">
-      <div class=" py-2 h-20 bg-red-800 flex md:px-10">
+      <div class=" py-2 h-20 bg-red-800 flex  md:px-10">
         <img class="size-10 md:size-15" src="dd.png" />
         <h3 class="h-1 ml-2 mt-4 text-white font-[600] text-[10px]  md:mt-7 md:text-[15px]">MIE KOBONG</h3>
-        <ul class="mt-4 ml-15 flex flex-row mb-2 text-white font-[900] md:ml-150 md:mt-0">
-          <li class="m-1 hover:text-black duration-300 text-[10px] md:text-[15px] md:m-5">
+        <div class="nav-links duration-500 md:static absolute bg-red-800 h-5 md:min-h-15 min-h-[60vh] left-0 top-[-1000%]  w-full  flex items-center">       
+          <ul class="ml-10 flex flex-col md:flex-row mb-50 text-white font-[900] md:ml-150 md:mt-0 gap-5">
+          <li class="m-1 hover:text-black duration-300 text-[15px]  md:text-[15px] md:m-5">
             <a href="#hero">Beranda</a>
           </li>
-          <li class="m-1 hover:text-black duration-300 text-[10px] md:text-[15px] md:m-5">
+          <li class="m-1 hover:text-black duration-300 text-[15px] md:text-[15px] md:m-5">
             <a href="#about">Tentang kami</a>
           </li>
-          <li class="m-1 hover:text-black duration-300 text-[10px] md:text-[15px] md:m-5">
+          <li class="m-1 hover:text-black duration-300 text-[15px] md:text-[15px] md:m-5">
             <a href="#works">Menu</a>
           </li>
-          <li class="m-1 hover:text-black duration-300 text-[10px] md:text-[15px] md:m-5">
+          <li class="m-1 hover:text-black duration-300 text-[15px] md:text-[15px] md:m-5">
             <a href="#skill">Kontak</a>
           </li>
-        
-        </ul>
-      </div>
+           </ul>
+       </div>
+        <div class="flex items-center">
+           <ion-icon onclick="ontogglemenu(this)" name="menu" class="text-3xl cursor-pointer ml-70 md:hidden"></ion-icon>
+          </div>
+         
+        </div>
+    
     </header>
 
     <section id="hero" class="bg-white h-150 flex flex-row justify-center">
@@ -337,6 +344,13 @@
       });
 
       splide.mount();
+    </script>
+    <script>
+      const navlinks = document.querySelector('.nav-links')
+      function ontogglemenu(e){
+        e.name = e.name === 'menu' ? 'close' : 'menu'
+        navlinks.classList.toggle('top-[9%]')
+      }
     </script>
   </body>
 </html>
